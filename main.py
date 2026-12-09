@@ -3,6 +3,7 @@
 
 Writes exactly one line — the out-of-office auto-reply — to /output/entry.txt
 (or $MAKEFUN_OUTPUT_DIR/entry.txt outside the grader's container).
+No trailing newline: the file is the line itself, nothing more.
 Deterministic, no network, no randomness: every run writes the same bytes.
 """
 
@@ -14,7 +15,7 @@ LINE = "I'm out of the office until Monday, and my inbox is currently being guar
 def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
 if __name__ == "__main__":
     main()
